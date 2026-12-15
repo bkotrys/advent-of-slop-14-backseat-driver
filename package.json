@@ -3,13 +3,18 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "python3 scripts/model.py && vite",
+    "build": "python3 scripts/model.py && tsc && vite build",
     "preview": "vite preview"
   },
   "packageManager": "pnpm@11.5.2",
   "devDependencies": {
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "vosk-browser": "^0.0.8"
   }
 }

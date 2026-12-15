@@ -1,26 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Backseat driver · Day 14 of Advent of AI Slop</title>
-    <meta name="description" content="Backseat driver, Day 14 of Advent of AI Slop 2026." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Backseat driver · Nauka jazdy / Driving School</title>
+    <meta
+      name="description"
+      content="Asia drives. You give the orders. Race the clock in a Polish driving lesson, controlled by voice in Polish or English."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Backseat driver · Day 14 of Advent of AI Slop" />
-    <meta property="og:description" content="Backseat driver, Day 14 of Advent of AI Slop 2026." />
+    <meta property="og:title" content="Backseat driver · Nauka jazdy / Driving School" />
+    <meta
+      property="og:description"
+      content="Coach Asia through five close calls on the road to Chorzów. A voice-controlled time trial in Polish and English."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <style media="(max-width: 30rem)">
-      /* Keep the starter message clear of the fixed badge. */
-      #app { margin-block-start: 2.25rem; }
-    </style>
+    <link rel="icon" href="./learner.svg" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
     <advent-badge day="14" name="Backseat driver"></advent-badge>
-    <main id="app"></main>
+    <main id="app">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <nav class="tools">
+        <button id="sound" class="square">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M1 9H5V7H7V5H9V3H12V21H9V19H7V17H5V15H1Z" />
+            <path
+              id="waves"
+              d="M14 8H16V10H18V14H16V16H14V14H16V10H14ZM17 4H19V6H21V8H23V16H21V18H19V20H17V18H19V16H21V8H19V6H17Z"
+            />
+            <path
+              id="muted"
+              d="M14 8H16V10H18V12H20V10H22V8H24V11H22V13H21V14H22V16H24V18H21V16H19V14H18V16H16V18H14V15H16V13H17V12H16V11H14Z"
+            />
+          </svg>
+        </button>
+        <button id="help" class="square">?</button>
+        <button id="exit" class="square" hidden>×</button>
+      </nav>
+      <div id="languages">
+        <button id="pl" aria-label="Polski" lang="pl">PL</button>
+        <button id="en" aria-label="English" lang="en">EN</button>
+      </div>
+      <section id="home">
+        <header>
+          <h1><canvas id="logo"></canvas></h1>
+          <div class="ribbon"><span id="subtitle"></span></div>
+        </header>
+        <div class="action">
+          <button class="primary" id="start">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 1H15V3H17V12H15V14H9V12H7V3H9ZM3 9H5V14H7V16H17V14H19V9H21V15H19V17H17V19H13V21H17V23H7V21H11V19H7V17H5V15H3Z"
+              />
+            </svg>
+            <span id="start-label"></span>
+          </button>
+          <p id="intro"></p>
+          <button id="guide" class="link"></button>
+        </div>
+      </section>
+      <section id="play" hidden>
+        <div class="progress">
+          <span id="distance"></span>
+          <div class="track"><div id="fill"></div></div>
+          <b id="timer"></b>
+        </div>
+        <div class="dialogue">
+          <b id="event"></b>
+          <p id="speech" aria-live="polite"></p>
+          <div id="hint"></div>
+        </div>
+        <div class="dashboard">
+          <div id="speed"></div>
+          <div class="listening">
+            <div id="meter"></div>
+            <span id="hearing"></span>
+          </div>
+          <div id="score"></div>
+        </div>
+      </section>
+      <section id="loading" class="panel" hidden>
+        <h2 id="status"></h2>
+        <p id="notice"></p>
+        <div class="loader"></div>
+        <button class="link back"></button>
+      </section>
+      <section id="finish" class="panel" hidden>
+        <h2 id="result"></h2>
+        <p id="stats"></p>
+        <strong id="retry"></strong>
+        <button class="link back"></button>
+      </section>
+      <dialog id="instructions">
+        <button class="square" id="close">×</button>
+        <h2 id="guide-title"></h2>
+        <p id="summary"></p>
+        <dl id="tips"></dl>
+        <p id="privacy"></p>
+        <details>
+          <summary id="source-name"></summary>
+          <div id="clips"></div>
+        </details>
+        <button class="primary" id="dismiss"></button>
+      </dialog>
+    </main>
   </body>
 </html>

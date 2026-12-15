@@ -1,32 +1,34 @@
-# My Advent of AI Slop entry
+# Backseat driver · Nauka jazdy / Driving School
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+[Play in English](https://bkotrys.github.io/advent-of-slop-14-backseat-driver/?lang=en) · [Zagraj po polsku](https://bkotrys.github.io/advent-of-slop-14-backseat-driver/?lang=pl) · [Advent of AI Slop, day 14](https://advent-of-slop.quesma.com/day/14/)
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+You’re the driving instructor. Get Asia through 800 metres in under 55 seconds. Each missed maneuver adds five seconds. Choose a language, enable the microphone and say **go** or **gaz**. Once you start, the entire race runs on voice commands.
 
-## Publishing
+| English | Polski |
+| --- | --- |
+| Go / brake | Gaz / hamuj |
+| Left / right | Lewo / prawo |
+| Third gear | Trójka |
+| Pause / resume | Pauza / dalej |
+| Again | Jeszcze raz |
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+The route combines five moments from [Polská autoškola, uploaded by DonPedro](https://www.youtube.com/watch?v=weAr1OScr-M). They come from different lessons. In the game one learner encounters them all.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- [0:04](https://www.youtube.com/watch?v=weAr1OScr-M&t=4s) Benek heads into oncoming traffic.
+- [0:27](https://www.youtube.com/watch?v=weAr1OScr-M&t=27s) Basia needs a warning at a pedestrian crossing.
+- [1:22](https://www.youtube.com/watch?v=weAr1OScr-M&t=82s) Kasia gets confused over a right turn.
+- [12:29](https://www.youtube.com/watch?v=weAr1OScr-M&t=749s) Asia tries to shift from second to third and finds first.
+- [9:42](https://www.youtube.com/watch?v=weAr1OScr-M&t=582s) The instructor calls out the roundabout exit toward Świętochłowice.
 
-## More
+The pixel art, dialogue and synthesized sound effects are original. No footage or audio from the video is included.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+- [Vosk Browser](https://github.com/ccoreilly/vosk-browser) runs [Vosk’s small Polish and US English models](https://alphacephei.com/vosk/models) under [Apache 2.0](public/apache-2.0.txt). The selected model downloads on first use (Polish 51 MB, English 39 MB). Microphone audio stays in the browser.
+- [Jersey 10](https://fontsource.org/fonts/jersey-10) and [Space Grotesk](https://fontsource.org/fonts/space-grotesk) are served locally under the SIL Open Font License.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## How it was made
 
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+Built with GPT-6 in Codex from the [Advent template](https://github.com/QuesmaOrg/advent-of-slop-template), using TypeScript, Canvas and Web Audio. At the end of local testing the Codex session recorded approximately 131,000 uncached input tokens and 40,500 output tokens, plus 8.84 million cached input tokens.
+
+Use the Node version in `.nvmrc`, pnpm and Python 3. Run `pnpm install`, then `pnpm dev` for localhost or `pnpm build` for the static site. The first run downloads both models, checks their SHA-256 digests and repacks them for the browser. Pushes to `main` deploy via GitHub Actions.
